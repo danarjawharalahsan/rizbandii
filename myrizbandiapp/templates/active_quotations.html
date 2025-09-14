@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load extra_filters %}
+
+{% block title %}Active Quotations{% endblock %}
+
+{% block content %}
+<h2 style="text-align:center;">Active Quotations</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <table class="table table-bordered table-sm">
+        <thead>
+            <tr>
+                <th>Odoo #</th>
+                <th>Truck Plate</th>
+                <th>State</th>
+                {% for i in product_range %}
+                    <th>Product {{ i }}</th>
+                    <th>Qty</th>
+                    <th>Loaded</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for form, quotation in forms|zip_lists:quotations %}
+            <tr>
+                <td>{{ form.odoo_number }}</td>
+                <td>{{ form.truck_plate }}</td>
+                <td>{{ form.state }}</td>
+                {% for i in product_range %}
+                    <td>{% product_field form i "type" %}</td>
+                    <td>{% product_field form i "qty" %}</td>
+                    <td>{% product_field form i "loaded" %}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
+{% endblock %}

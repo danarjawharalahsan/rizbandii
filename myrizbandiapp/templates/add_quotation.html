@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+<title>{% block title %}Rizbandi{% endblock %}</title>
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Add Quotation</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" class="card p-4 shadow-sm rounded-3">
+    {% csrf_token %}
+    
+    <div class="row mb-3">
+      <div class="col-md-6">
+        {{ form.odoo_number|as_crispy_field }}
+      </div>
+      <div class="col-md-6">
+        {{ form.truck_plate|as_crispy_field }}
+      </div>
+    </div>
+
+    <h4 class="mt-4">Products</h4>
+    <table class="table table-bordered table-hover align-middle text-center">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Qty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ form.product01_id|as_crispy_field }}</td>
+          <td>{{ form.product01_type|as_crispy_field }}</td>
+          <td>{{ form.product01_qty|as_crispy_field }}</td>
+        </tr>
+        <tr>
+          <td>{{ form.product02_id|as_crispy_field }}</td>
+          <td>{{ form.product02_type|as_crispy_field }}</td>
+          <td>{{ form.product02_qty|as_crispy_field }}</td>
+        </tr>
+        <tr>
+          <td>{{ form.product03_id|as_crispy_field }}</td>
+          <td>{{ form.product03_type|as_crispy_field }}</td>
+          <td>{{ form.product03_qty|as_crispy_field }}</td>
+        </tr>
+        <tr>
+          <td>{{ form.product04_id|as_crispy_field }}</td>
+          <td>{{ form.product04_type|as_crispy_field }}</td>
+          <td>{{ form.product04_qty|as_crispy_field }}</td>
+        </tr>
+        <tr>
+          <td>{{ form.product05_id|as_crispy_field }}</td>
+          <td>{{ form.product05_type|as_crispy_field }}</td>
+          <td>{{ form.product05_qty|as_crispy_field }}</td>
+        </tr>
+        <tr>
+          <td>{{ form.product06_id|as_crispy_field }}</td>
+          <td>{{ form.product06_type|as_crispy_field }}</td>
+          <td>{{ form.product06_qty|as_crispy_field }}</td>
+        </tr>
+        <tr>
+          <td>{{ form.product07_id|as_crispy_field }}</td>
+          <td>{{ form.product07_type|as_crispy_field }}</td>
+          <td>{{ form.product07_qty|as_crispy_field }}</td>
+        </tr>
+        <tr>
+          <td>{{ form.product08_id|as_crispy_field }}</td>
+          <td>{{ form.product08_type|as_crispy_field }}</td>
+          <td>{{ form.product08_qty|as_crispy_field }}</td>
+        </tr>
+        <tr>
+          <td>{{ form.product09_id|as_crispy_field }}</td>
+          <td>{{ form.product09_type|as_crispy_field }}</td>
+          <td>{{ form.product09_qty|as_crispy_field }}</td>
+        </tr>
+        <tr>
+          <td>{{ form.product10_id|as_crispy_field }}</td>
+          <td>{{ form.product10_type|as_crispy_field }}</td>
+          <td>{{ form.product10_qty|as_crispy_field }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="d-flex justify-content-end gap-2 mt-3">
+      <button type="submit" class="btn btn-primary" onclick="return confirm('Are you sure about adding this quotation?')">
+        <i class="bi bi-plus-circle"></i> Add Quotation
+      </button>
+      <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-x-circle"></i> Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

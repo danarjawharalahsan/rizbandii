@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load dict_extras %}
+<title>{% block title %}Rizbandi{% endblock %}</title>
+
+
+
+{% block content %}
+<div class="row">
+    {% for column, quotes in columns.items %}
+        <div class="col-md">
+            <div class="bg-light p-2 rounded shadow-sm mb-4">
+                <h2 class="h5 text-center font-weight-bold">{{ column }}</h2>
+
+                {% for q in quotes %}
+                    {% if inside_counts|get_item:column == 0 and forloop.counter <= 2 %}
+                        <div class="card mb-3 shadow-sm" style="background-color: #d4edda;">
+                    {% elif inside_counts|get_item:column == 1 and forloop.counter == 1 %}
+                        <div class="card mb-3 shadow-sm" style="background-color: #d4edda;">
+                    {% else %}
+                        <div class="card mb-3 shadow-sm">
+                    {% endif %}
+                        <div class="card-body p-2">
+
+                            <!-- Row 1: Odoo + Plate -->
+                            <div class="d-flex justify-content-between font-weight-bold">
+                                <span {% if q.is_old %} style="color: red;" {% endif %}>{{ q.odoo_number }}</span>
+                                <span>{{ q.truck_plate }}</span>
+                            </div>
+
+                            <!-- Row 2: Time + Products -->
+                            <div class="d-flex justify-content-between mt-2 small">
+                                <span>{{ q.time|date:"Y-m-d H:i" }}</span>
+                                <span>
+                                    {% if q.product01_type %} {{ q.product01_type.product_type }}{% endif %}
+                                    {% if q.product02_type %}, {{ q.product02_type.product_type }}{% endif %}
+                                    {% if q.product03_type %}, {{ q.product03_type.product_type }}{% endif %}
+                                    {% if q.product04_type %}, {{ q.product04_type.product_type }}{% endif %}
+                                    {% if q.product05_type %}, {{ q.product05_type.product_type }}{% endif %}
+                                </span>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-flex justify-content-end mt-2">
+                                {% if request.user.user_type == "Admin" or request.user.user_type == "Manager" or request.user.user_type == "Sale" %}
+                                    <!-- Cancel Button -->
+                                    <form method="post" action="{% url 'update_state' q.id 'Canceled' %}" class="mr-2" onsubmit="return confirm('Are you sure you want to cancel this quotation?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-danger">✖</button>
+                                    </form>
+                                {% endif %}
+
+                                <!-- Enter Button -->
+                                <form method="post" action="{% url 'update_state' q.id 'Inside' %}" onsubmit="return confirm('Send this truck inside?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-success">➡</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+
+
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+<title>{% block title %}Rizbandi{% endblock %}</title>
+
+
+
+{% block content %}
+
+
+
+<form method="post">
+  {% csrf_token %}
+  {{ formset.management_form }}
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Line Name</th>
+        <th>Product Grade</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for form in formset %}
+      <tr>
+        <td>
+          {{ form.instance.line_name }}
+          {{ form.id }}  <!-- hidden input for instance ID -->
+        </td>
+        <td>{{ form.product_grade }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <button type="submit" class="btn btn-primary">Update</button>
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% endblock %}
