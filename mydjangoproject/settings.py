@@ -94,14 +94,9 @@ WSGI_APPLICATION = 'mydjangoproject.wsgi.application'
 #}
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': config('DB_NAME'),
-        'USER': config('DB_USER'),
-        'PASSWORD': config('DB_PASSWORD'),
-        'HOST': config('DB_HOST'),
-        'PORT': config('DB_PORT', default='5432'),
-    }
+    'default': dj_database_url.config(
+        default=config('DATABASE_URL')
+    )
 }
 
 
@@ -153,4 +148,5 @@ LOGOUT_REDIRECT_URL = "/accounts/login/"  # where to go after logout
 AUTH_USER_MODEL = "myrizbandiapp.CustomUser"   # use your app name here, ama bo ziadkrdny user_type
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+
 CRISPY_TEMPLATE_PACK = "bootstrap5"
